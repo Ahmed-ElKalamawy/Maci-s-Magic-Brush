@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maci's Magic Brushes 🎨 | رسم الوجه للأطفال</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root {
+  --pink: #FF6B9D;
+  --pink-light: #FFE0EE;
+  --purple: #9B5DE5;
+  --purple-light: #F0E6FF;
+  --yellow: #FFD166;
+  --yellow-light: #FFF8E1;
+  --teal: #06D6A0;
+  --teal-light: #E0FFF6;
+  --orange: #FF9F43;
+  --bg: #FFFBF5;
+  --white: #FFFFFF;
+  --dark: #2D2D2D;
+  --gray: #6B7280;
+  --gray-light: #F3F4F6;
+  --border: #E5E7EB;
+  --radius: 16px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 30px rgba(0,0,0,0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  direction: rtl;
+  overflow-x: hidden;
+}
+
+body.en { direction: ltr; }
+
+/* ── NAV ── */
+nav {
+  background: var(--white);
+  border-bottom: 2px solid var(--pink-light);
+  position: sticky; top: 0; z-index: 100;
+  padding: 0 24px;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+.nav-logo {
+  font-family: 'Fredoka One', cursive;
+  font-size: 1.4rem;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 8px; align-items: center; }
+.nav-links a {
+  text-decoration: none; color: var(--dark); font-weight: 600;
+  font-size: 0.92rem; padding: 8px 14px; border-radius: 30px;
+  transition: all .2s;
+}
+.nav-links a:hover { background: var(--pink-light); color: var(--pink); }
+.lang-btn {
+  background: var(--purple-light); color: var(--purple);
+  border: none; padding: 7px 14px; border-radius: 30px;
+  font-family: 'Cairo', sans-serif; font-weight: 700; font-size: 0.85rem;
+  cursor: pointer; transition: all .2s;
+}
+.lang-btn:hover { background: var(--purple); color: white; }
+.hamburger {
+  display: none; background: none; border: none;
+  font-size: 1.6rem; cursor: pointer; color: var(--dark);
+}
+.mobile-menu {
+  display: none; flex-direction: column;
+  background: white; padding: 16px 24px 24px;
+  border-bottom: 2px solid var(--pink-light);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  text-decoration: none; color: var(--dark); font-weight: 600;
+  padding: 12px 0; border-bottom: 1px solid var(--gray-light);
+  font-size: 1rem;
+}
+
+/* ── HERO ── */
+#home {
+  min-height: 88vh;
+  display: flex; align-items: center;
+  background: linear-gradient(135deg, #FFF0F8 0%, #F5E6FF 50%, #E6F9F5 100%);
+  padding: 60px 24px;
+  position: relative; overflow: hidden;
+}
+#home::before {
+  content: '🎨 🌟 🎪 🦋 🌈 🎉';
+  position: absolute; top: 20px; right: 0; left: 0;
+  font-size: 2.5rem; letter-spacing: 40px;
+  opacity: 0.12; white-space: nowrap;
+  animation: float 8s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.hero-inner {
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+}
+.hero-text h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; line-height: 1.2;
+  margin-bottom: 16px;
+}
+.hero-text h1 .accent { color: var(--pink); }
+.hero-text p { font-size: 1.1rem; color: var(--gray); line-height: 1.8; margin-bottom: 32px; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 50px; font-family: 'Cairo', sans-serif;
+  font-weight: 700; font-size: 1rem; text-decoration: none; border: none;
+  cursor: pointer; transition: all .25s; white-space: nowrap;
+}
+.btn-primary { background: var(--pink); color: white; }
+.btn-primary:hover { background: #E8558A; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,157,0.4); }
+.btn-wa { background: #25D366; color: white; }
+.btn-wa:hover { background: #1da850; transform: translateY(-2px); }
+.btn-secondary { background: white; color: var(--purple); border: 2px solid var(--purple); }
+.btn-secondary:hover { background: var(--purple); color: white; }
+.hero-art {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.art-card {
+  background: white; border-radius: 20px; padding: 24px 16px;
+  text-align: center; box-shadow: var(--shadow);
+  transition: transform .3s;
+}
+.art-card:hover { transform: translateY(-6px); }
+.art-card .emoji { font-size: 3rem; display: block; margin-bottom: 8px; }
+.art-card p { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+
+/* ── SECTIONS ── */
+section { padding: 80px 24px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-tag {
+  display: inline-block; background: var(--pink-light); color: var(--pink);
+  font-size: 0.82rem; font-weight: 700; padding: 6px 16px; border-radius: 30px;
+  margin-bottom: 12px; letter-spacing: 0.5px;
+}
+.section-title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 900; margin-bottom: 8px;
+}
+.section-sub { color: var(--gray); font-size: 1rem; line-height: 1.7; margin-bottom: 48px; }
+
+/* ── SERVICES ── */
+#services { background: white; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.service-card {
+  background: var(--bg); border-radius: var(--radius); padding: 32px 24px;
+  border: 2px solid transparent; transition: all .3s; cursor: default;
+}
+.service-card:hover { border-color: var(--pink); box-shadow: var(--shadow-hover); transform: translateY(-4px); }
+.service-icon {
+  width: 64px; height: 64px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; margin-bottom: 16px;
+}
+.service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+.service-card p { font-size: 0.9rem; color: var(--gray); line-height: 1.7; }
+.service-price {
+  margin-top: 16px; font-size: 1rem; font-weight: 700;
+  color: var(--pink); display: flex; align-items: center; gap: 6px;
+}
+
+/* ── GALLERY ── */
+#gallery { background: var(--bg); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+.gallery-item {
+  aspect-ratio: 1; border-radius: 16px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem; transition: transform .3s;
+  cursor: pointer; box-shadow: var(--shadow);
+}
+.gallery-item:hover { transform: scale(1.05); }
+
+/* ── WHY US ── */
+#why { background: white; }
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+.why-card {
+  text-align: center; padding: 32px 20px;
+  background: var(--bg); border-radius: var(--radius);
+}
+.why-card .icon { font-size: 2.5rem; margin-bottom: 12px; }
+.why-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+.why-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+
+/* ── BOOKING ── */
+#booking { background: linear-gradient(135deg, #FFF0F8, #F5E6FF); }
+.booking-wrap {
+  display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; align-items: start;
+}
+.booking-info h2 { font-size: 1.8rem; font-weight: 900; margin-bottom: 16px; }
+.booking-info p { color: var(--gray); line-height: 1.8; margin-bottom: 24px; }
+.booking-steps { display: flex; flex-direction: column; gap: 16px; }
+.step { display: flex; align-items: center; gap: 12px; }
+.step-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--pink); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+}
+.step p { font-size: 0.92rem; color: var(--dark); }
+.form-card {
+  background: white; border-radius: 24px; padding: 36px;
+  box-shadow: var(--shadow-hover);
+}
+.form-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 24px; text-align: center; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block; font-weight: 600; font-size: 0.88rem;
+  margin-bottom: 6px; color: var(--dark);
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 16px; border: 2px solid var(--border);
+  border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 0.95rem;
+  color: var(--dark); background: var(--bg); transition: border-color .2s;
+  outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--pink);
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+.form-submit {
+  width: 100%; padding: 16px; background: var(--pink); color: white;
+  border: none; border-radius: 50px; font-family: 'Cairo', sans-serif;
+  font-size: 1.05rem; font-weight: 700; cursor: pointer;
+  transition: all .25s; margin-top: 8px;
+}
+.form-submit:hover { background: #E8558A; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,157,0.4); }
+.success-msg {
+  display: none; text-align: center; padding: 20px;
+  background: var(--teal-light); border-radius: 12px;
+  color: #0a7a58; font-weight: 700; font-size: 1rem;
+  border: 2px solid var(--teal); margin-top: 16px;
+}
+
+/* ── CONTACT ── */
+#contact { background: var(--bg); }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.contact-card {
+  background: white; border-radius: var(--radius); padding: 28px 24px;
+  display: flex; align-items: center; gap: 16px;
+  box-shadow: var(--shadow); text-decoration: none; color: var(--dark);
+  transition: all .3s;
+}
+.contact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.contact-icon {
+  width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+}
+.contact-card h4 { font-size: 0.82rem; color: var(--gray); font-weight: 600; margin-bottom: 4px; }
+.contact-card p { font-size: 0.95rem; font-weight: 700; overflow-wrap: anywhere; word-break: break-word; line-height: 1.4; }
+.contact-card .contact-text { min-width: 0; flex: 1; }
+.contact-card[href^="mailto"] p { font-size: 0.85rem; }
+
+/* ── WA FLOAT ── */
+.wa-float {
+  position: fixed; bottom: 24px;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: #25D366; color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; text-decoration: none; z-index: 200;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+  transition: transform .2s;
+}
+body.en .wa-float { right: 24px; }
+body:not(.en) .wa-float { left: 24px; }
+.wa-float:hover { transform: scale(1.1); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark); color: rgba(255,255,255,0.75);
+  text-align: center; padding: 28px 24px; font-size: 0.88rem;
+}
+footer span { color: var(--pink); }
+
+/* ── ADMIN LOGIN ── */
+#admin-page {
+  display: none; min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+  align-items: center; justify-content: center; padding: 24px;
+}
+#admin-page.active { display: flex; }
+.login-card {
+  background: white; border-radius: 24px; padding: 48px 40px;
+  width: 100%; max-width: 440px; text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.login-card h2 { font-size: 1.6rem; font-weight: 900; margin-bottom: 8px; }
+.login-card p { color: var(--gray); margin-bottom: 28px; font-size: 0.9rem; }
+.login-field {
+  width: 100%; padding: 14px 16px; border: 2px solid var(--border);
+  border-radius: 12px; font-family: 'Cairo', sans-serif; font-size: 1rem;
+  color: var(--dark); margin-bottom: 12px; outline: none; transition: border-color .2s;
+}
+.login-field:focus { border-color: var(--purple); }
+.login-btn {
+  width: 100%; padding: 14px; background: var(--purple); color: white;
+  border: none; border-radius: 50px; font-family: 'Cairo', sans-serif;
+  font-size: 1rem; font-weight: 700; cursor: pointer; transition: all .2s;
+}
+.login-btn:hover { background: #7d47cc; }
+.login-error {
+  color: #dc2626; font-size: 0.85rem; margin-top: 8px;
+  display: none; font-weight: 600;
+}
+
+/* ── DASHBOARD ── */
+#dashboard-page {
+  display: none; min-height: 100vh; background: #F8F9FC;
+}
+#dashboard-page.active { display: block; }
+.dash-nav {
+  background: white; border-bottom: 1px solid var(--border);
+  padding: 0 24px; position: sticky; top: 0; z-index: 50;
+}
+.dash-nav-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; height: 64px;
+}
+.dash-logo {
+  font-family: 'Fredoka One', cursive; font-size: 1.3rem;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.dash-nav-right { display: flex; gap: 10px; align-items: center; }
+.dash-btn {
+  padding: 8px 18px; border-radius: 30px; font-family: 'Cairo', sans-serif;
+  font-weight: 700; font-size: 0.85rem; cursor: pointer; border: none;
+  transition: all .2s;
+}
+.dash-btn-outline { background: none; border: 2px solid var(--border); color: var(--dark); }
+.dash-btn-outline:hover { border-color: var(--purple); color: var(--purple); }
+.dash-btn-danger { background: #FEE2E2; color: #dc2626; }
+.dash-btn-danger:hover { background: #dc2626; color: white; }
+.dash-btn-green { background: var(--teal-light); color: #0a7a58; }
+.dash-btn-green:hover { background: var(--teal); color: white; }
+.dash-btn-purple { background: var(--purple-light); color: var(--purple); }
+.dash-btn-purple:hover { background: var(--purple); color: white; }
+
+.dash-content { max-width: 1400px; margin: 0 auto; padding: 28px 24px; }
+
+/* STATS */
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.stat-card {
+  background: white; border-radius: var(--radius); padding: 20px;
+  border: 1px solid var(--border); text-align: center;
+}
+.stat-card .num { font-size: 2rem; font-weight: 900; }
+.stat-card .lbl { font-size: 0.8rem; color: var(--gray); font-weight: 600; margin-top: 4px; }
+
+/* CALENDAR */
+.calendar-wrap {
+  background: white; border-radius: var(--radius); padding: 24px;
+  border: 1px solid var(--border); margin-bottom: 24px;
+}
+.cal-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;
+}
+.cal-header h3 { font-weight: 700; font-size: 1.1rem; }
+.cal-nav { display: flex; gap: 8px; }
+.cal-nav-btn {
+  width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
+  background: none; cursor: pointer; font-size: 1rem; display: flex;
+  align-items: center; justify-content: center; transition: all .2s;
+}
+.cal-nav-btn:hover { background: var(--pink-light); border-color: var(--pink); }
+.cal-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
+}
+.cal-day-name {
+  text-align: center; font-size: 0.75rem; font-weight: 700;
+  color: var(--gray); padding: 4px 0;
+}
+.cal-day {
+  aspect-ratio: 1; border-radius: 10px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; font-size: 0.82rem;
+  font-weight: 600; cursor: pointer; transition: all .2s; position: relative;
+  border: 1px solid transparent;
+}
+.cal-day:hover { background: var(--pink-light); }
+.cal-day.today { background: var(--purple-light); color: var(--purple); border-color: var(--purple); }
+.cal-day.has-booking { background: var(--pink-light); }
+.cal-day.has-booking::after {
+  content: ''; position: absolute; bottom: 4px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--pink);
+}
+.cal-day.other-month { opacity: 0.3; }
+.cal-day.selected { background: var(--pink); color: white; }
+.cal-day.selected::after { background: white; }
+
+/* FILTERS */
+.filters-bar {
+  background: white; border-radius: var(--radius); padding: 16px 20px;
+  border: 1px solid var(--border); margin-bottom: 16px;
+  display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+}
+.filter-input {
+  padding: 9px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+  font-family: 'Cairo', sans-serif; font-size: 0.88rem; color: var(--dark);
+  outline: none; transition: border-color .2s; background: var(--bg);
+}
+.filter-input:focus { border-color: var(--purple); }
+.filter-label { font-size: 0.82rem; font-weight: 700; color: var(--gray); }
+.clear-filters {
+  background: none; border: none; color: var(--pink); font-family: 'Cairo', sans-serif;
+  font-size: 0.85rem; font-weight: 700; cursor: pointer;
+}
+
+/* TABLE */
+.table-wrap {
+  background: white; border-radius: var(--radius);
+  border: 1px solid var(--border); overflow: hidden;
+}
+.table-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+}
+.table-header h3 { font-weight: 700; font-size: 1rem; }
+.table-actions { display: flex; gap: 8px; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 900px; }
+thead { background: #F8F9FC; }
+th {
+  padding: 12px 16px; text-align: right; font-weight: 700; font-size: 0.8rem;
+  color: var(--gray); border-bottom: 1px solid var(--border);
+  cursor: pointer; white-space: nowrap; user-select: none;
+}
+body.en th { text-align: left; }
+th:hover { color: var(--purple); }
+th .sort-icon { font-size: 0.7rem; margin-inline-start: 4px; }
+td {
+  padding: 13px 16px; border-bottom: 1px solid var(--gray-light);
+  vertical-align: middle; white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #FFFBF5; }
+.status-badge {
+  display: inline-flex; align-items: center; padding: 4px 10px;
+  border-radius: 30px; font-size: 0.75rem; font-weight: 700;
+}
+.status-pending { background: var(--yellow-light); color: #92690a; }
+.status-confirmed { background: var(--teal-light); color: #0a7a58; }
+.status-cancelled { background: #FEE2E2; color: #dc2626; }
+.action-btn {
+  width: 30px; height: 30px; border-radius: 8px; border: none;
+  cursor: pointer; font-size: 0.9rem; display: inline-flex;
+  align-items: center; justify-content: center; transition: all .2s;
+}
+.edit-btn { background: var(--purple-light); }
+.edit-btn:hover { background: var(--purple); }
+.del-btn { background: #FEE2E2; }
+.del-btn:hover { background: #dc2626; }
+.empty-state {
+  text-align: center; padding: 60px 20px; color: var(--gray);
+}
+.empty-state .big { font-size: 3rem; margin-bottom: 12px; }
+.empty-state p { font-size: 0.95rem; }
+.result-count { font-size: 0.82rem; color: var(--gray); font-weight: 600; }
+
+/* MODAL */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5); z-index: 500;
+  align-items: center; justify-content: center; padding: 16px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: white; border-radius: 24px; padding: 36px;
+  width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+}
+.modal h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.modal-btn {
+  padding: 10px 24px; border-radius: 30px; font-family: 'Cairo', sans-serif;
+  font-weight: 700; font-size: 0.9rem; cursor: pointer; border: none;
+}
+.modal-btn-save { background: var(--purple); color: white; }
+.modal-btn-save:hover { background: #7d47cc; }
+.modal-btn-cancel { background: var(--gray-light); color: var(--dark); }
+.modal-btn-cancel:hover { background: var(--border); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: block; }
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-art { display: none; }
+  .hero-btns { justify-content: center; }
+  .booking-wrap { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .booking-info { display: none; }
+  .filters-bar { flex-direction: column; align-items: stretch; }
+  .stats-row { grid-template-columns: 1fr 1fr; }
+  th, td { padding: 10px 12px; }
+  .modal { padding: 24px 20px; }
+  .login-card { padding: 32px 24px; }
+}
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 90px;
+  transform: translateY(20px); opacity: 0;
+  background: var(--dark); color: white; padding: 12px 20px;
+  border-radius: 30px; font-size: 0.88rem; font-weight: 600;
+  transition: all .3s; z-index: 999; pointer-events: none;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+body.en .toast { right: 24px; }
+body:not(.en) .toast { left: 24px; }
+</style>
+</head>
+<body>
+
+<!-- ── PUBLIC SITE ── -->
+<div id="public-site">
+
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo" id="nav-logo-text">🎨 Maci's Magic Brushes</a>
+    <div class="nav-links">
+      <a href="#services" id="nav-services">خدماتنا</a>
+      <a href="#gallery" id="nav-gallery">معرض الأعمال</a>
+      <a href="#booking" id="nav-booking">احجز الآن</a>
+      <a href="#contact" id="nav-contact">تواصل معنا</a>
+      <button class="lang-btn" onclick="toggleLang()">EN</button>
+    </div>
+    <button class="hamburger" onclick="toggleMobile()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#services" onclick="toggleMobile()" id="mnav-services">خدماتنا</a>
+    <a href="#gallery" onclick="toggleMobile()" id="mnav-gallery">معرض الأعمال</a>
+    <a href="#booking" onclick="toggleMobile()" id="mnav-booking">احجز الآن</a>
+    <a href="#contact" onclick="toggleMobile()" id="mnav-contact">تواصل معنا</a>
+    <a href="#" onclick="toggleLang(); toggleMobile();" id="mnav-lang">English</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="section-tag" id="hero-tag">🌟 رسامة محترفة للأطفال</p>
+      <h1 id="hero-h1">نحوّل وجوه أطفالك إلى <span class="accent">لوحات فنية رائعة</span> ✨</h1>
+      <p id="hero-p">نُضيف البهجة والسحر إلى أعياد الميلاد والمدارس والمهرجانات والمناسبات العائلية. ألوان آمنة 100% وألوان طبيعية لا تؤذي بشرة طفلك.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn btn-primary" id="hero-btn1">📅 احجز الآن</a>
+        <a href="https://wa.me/201286807131" target="_blank" class="btn btn-wa" id="hero-btn2">💬 واتساب</a>
+        <a href="#services" class="btn btn-secondary" id="hero-btn3">اكتشف خدماتنا</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="art-card"><span class="emoji">🦁</span><p id="art1">أسود مفترس</p></div>
+      <div class="art-card"><span class="emoji">🦋</span><p id="art2">فراشة رقيقة</p></div>
+      <div class="art-card"><span class="emoji">🐱</span><p id="art3">قطة لطيفة</p></div>
+      <div class="art-card"><span class="emoji">🌟</span><p id="art4">أميرة ساحرة</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-tag" id="srv-tag">✨ ما نقدمه</p>
+    <h2 class="section-title" id="srv-title">خدماتنا المتميزة</h2>
+    <p class="section-sub" id="srv-sub">نوفر تجربة إبداعية آمنة وممتعة لأطفالك في جميع المناسبات</p>
+    <div class="services-grid" id="services-grid">
+      <div class="service-card">
+        <div class="service-icon" style="background:#FFE0EE">🎂</div>
+        <h3 id="s1-title">أعياد الميلاد</h3>
+        <p id="s1-desc">نجعل حفلة عيد ميلاد طفلك لا تُنسى برسومات مبهجة تناسب الطابع والتيمة</p>
+        <div class="service-price" id="s1-price">🎈 ابتداءً من 200 ج.م / ساعة</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#E6F9F5">🏫</div>
+        <h3 id="s2-title">الفعاليات المدرسية</h3>
+        <p id="s2-desc">نشارك في الأيام المفتوحة والرحلات والاحتفالات المدرسية بطاقة إيجابية وإبداعية</p>
+        <div class="service-price" id="s2-price">🎈 أسعار خاصة للمدارس</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#F0E6FF">🎪</div>
+        <h3 id="s3-title">المهرجانات والمعارض</h3>
+        <p id="s3-desc">خدمة احترافية لفعاليات المهرجانات بكوادر متعددة وتنسيق كامل</p>
+        <div class="service-price" id="s3-price">🎈 تسعيرة خاصة حسب الطلب</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#FFF8E1">👨‍👩‍👧‍👦</div>
+        <h3 id="s4-title">المناسبات العائلية</h3>
+        <p id="s4-desc">أعراس وخطبة وتجمعات عائلية — نجعل الأطفال سعداء والآباء مرتاحين</p>
+        <div class="service-price" id="s4-price">🎈 ابتداءً من 150 ج.م / ساعة</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon" style="background:#EEF2FF">✝️</div>
+        <h3 id="s5-title">الفعاليات الكنسية</h3>
+        <p id="s5-desc">نزيّن وجوه أطفال الكنيسة برموز روحية جميلة في الأعياد والرحلات والمخيمات المسيحية</p>
+        <div class="service-price" id="s5-price">🕊️ أسعار خاصة للكنائس</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <p class="section-tag" id="gal-tag">📸 إبداعاتنا</p>
+    <h2 class="section-title" id="gal-title">معرض الأعمال</h2>
+    <p class="section-sub" id="gal-sub">أعمال فنية متنوعة — من الشخصيات المرحة إلى الرموز الروحية الجميلة للكنيسة</p>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background:linear-gradient(135deg,#FFE0EE,#FFC2D9)">🦁</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#EEF2FF,#C7D2FE)">✝️</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#E6F9F5,#C2F0E0)">🦋</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#FFFBEB,#FDE68A)">⭐</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#F0E6FF,#D9C2FF)">🕊️</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#FFF8E1,#FFE99E)">🌸</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#E0F2FE,#BAE6FD)">🌈</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#FFE0EE,#FFC2D9)">🧜‍♀️</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#EEF2FF,#C7D2FE);position:relative">✨<span style="font-size:1rem;font-weight:700;color:#4F46E5"> ✝</span></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#E6F9F5,#C2F0E0)">🦊</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#FFF0F0,#FECACA)">❤️</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#F0E6FF,#D9C2FF)">🦄</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#FFFBEB,#FDE68A)">🕯️</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#E6F1FB,#B5D4F4)">🐯</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#F0FDF4,#BBF7D0)">🌿</div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#EEF2FF,#C7D2FE)">🙏</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <p class="section-tag" id="why-tag">💖 لماذا نحن؟</p>
+    <h2 class="section-title" id="why-title">نضمن لك أفضل تجربة</h2>
+    <p class="section-sub" id="why-sub">نحرص على راحة الأطفال وسلامتهم في كل لحظة</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="icon">🌿</div>
+        <h3 id="w1">ألوان آمنة 100%</h3>
+        <p id="w1d">نستخدم فقط ألوان طبيعية معتمدة لا تسبب أي تهيج لبشرة الأطفال</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">⚡</div>
+        <h3 id="w2">سرعة في الرسم</h3>
+        <p id="w2d">نرسم تصميم جميل في أقل من 5 دقائق حتى لا يملّ الأطفال من الانتظار</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">🎓</div>
+        <h3 id="w3">خبرة 3+ سنوات</h3>
+        <p id="w3d">رسامات محترفات بخبرة 3 سنوات في التعامل مع الأطفال من كل الأعمار</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">💧</div>
+        <h3 id="w4">سهلة الإزالة</h3>
+        <p id="w4d">تُمسح الألوان بسهولة بالماء والصابون دون أي تلوين للبشرة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-inner">
+    <p class="section-tag" id="book-tag">📅 احجز مكانك</p>
+    <h2 class="section-title" id="book-title">احجز الآن — مكانك محجوز!</h2>
+    <div class="booking-wrap">
+      <div class="booking-info">
+        <p id="book-desc">أرسلي تفاصيل مناسبتك وسنتواصل معكِ خلال 24 ساعة لتأكيد الحجز.</p>
+        <div class="booking-steps">
+          <div class="step"><div class="step-num">1</div><p id="step1">أرسلي تفاصيل مناسبتك في النموذج</p></div>
+          <div class="step"><div class="step-num">2</div><p id="step2">نتواصل معك للتأكيد خلال 24 ساعة</p></div>
+          <div class="step"><div class="step-num">3</div><p id="step3">نصل إليك في الموعد المحدد تماماً</p></div>
+          <div class="step"><div class="step-num">4</div><p id="step4">استمتعي بسعادة أطفالك 🎉</p></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3 id="form-title">🎨 نموذج الحجز</h3>
+        <form id="booking-form" onsubmit="submitBooking(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label id="lbl-name">الاسم الكامل *</label>
+              <input type="text" id="f-name" required placeholder="">
+            </div>
+            <div class="form-group">
+              <label id="lbl-phone">رقم الهاتف *</label>
+              <input type="tel" id="f-phone" required placeholder="01xxxxxxxxx">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label id="lbl-date">تاريخ المناسبة *</label>
+              <input type="date" id="f-date" required>
+            </div>
+            <div class="form-group">
+              <label id="lbl-time">وقت المناسبة *</label>
+              <input type="time" id="f-time" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label id="lbl-location">مكان المناسبة *</label>
+            <input type="text" id="f-location" required placeholder="العنوان التفصيلي">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label id="lbl-children">عدد الأطفال *</label>
+              <input type="number" id="f-children" required min="1" placeholder="">
+            </div>
+            <div class="form-group">
+              <label id="lbl-type">نوع المناسبة</label>
+              <select id="f-type">
+                <option value="" id="f-type-ph">اختر نوع المناسبة</option>
+                <option id="f-type-1">عيد ميلاد</option>
+                <option id="f-type-2">فعالية مدرسية</option>
+                <option id="f-type-3">مهرجان</option>
+                <option id="f-type-4">تجمع عائلي</option>
+                <option id="f-type-5">أخرى</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label id="lbl-notes">ملاحظات إضافية</label>
+            <textarea id="f-notes" placeholder="أي تفاصيل إضافية أو طلبات خاصة..."></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="form-submit-btn">🎨 أرسل طلب الحجز</button>
+        </form>
+        <div class="success-msg" id="success-msg">
+          ✅ تم إرسال طلبك بنجاح! سنتواصل معك خلال 24 ساعة لتأكيد الحجز.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-tag" id="cont-tag">📞 تواصل معنا</p>
+    <h2 class="section-title" id="cont-title">نحن دائماً هنا لك</h2>
+    <p class="section-sub" id="cont-sub">تواصلي معنا عبر أي وسيلة تفضلينها</p>
+    <div class="contact-grid">
+      <a href="https://wa.me/201286807131" target="_blank" class="contact-card">
+        <div class="contact-icon" style="background:#E6FFF0">💬</div>
+        <div class="contact-text"><h4 id="c1-lbl">واتساب</h4><p dir="ltr">012 8680 7131</p></div>
+      </a>
+      <a href="tel:+201286807131" class="contact-card">
+        <div class="contact-icon" style="background:#E6F1FB">📞</div>
+        <div class="contact-text"><h4 id="c2-lbl">الهاتف</h4><p dir="ltr">012 8680 7131</p></div>
+      </a>
+      <a href="mailto:Macrina.mamdouh22@gmail.com" class="contact-card">
+        <div class="contact-icon" style="background:#FFE0EE">📧</div>
+        <div class="contact-text"><h4 id="c3-lbl">البريد الإلكتروني</h4><p dir="ltr">Macrina.mamdouh22@gmail.com</p></div>
+      </a>
+      <a href="https://instagram.com/macis.magic.brushes" target="_blank" class="contact-card">
+        <div class="contact-icon" style="background:#F0E6FF">📸</div>
+        <div class="contact-text"><h4 id="c4-lbl">إنستغرام</h4><p dir="ltr">@macis.magic.brushes</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="cur-year">2026</span> <span>Maci's Magic Brushes 🎨</span> — جميع الحقوق محفوظة | 
+     <a href="#" onclick="showAdmin()" style="color:rgba(255,255,255,0.4);font-size:0.75rem;text-decoration:none">⚙</a>
+  </p>
+</footer>
+
+<a href="https://wa.me/201286807131" target="_blank" class="wa-float" title="WhatsApp">💬</a>
+
+</div><!-- /public-site -->
+
+<!-- ── ADMIN LOGIN ── -->
+<div id="admin-page">
+  <div class="login-card">
+    <div style="font-size:2.5rem;margin-bottom:12px">🔐</div>
+    <h2 id="login-title">لوحة التحكم</h2>
+    <p id="login-sub">أدخل بيانات الدخول للمتابعة</p>
+    <input class="login-field" type="text" id="login-user" placeholder="اسم المستخدم" autocomplete="off">
+    <input class="login-field" type="password" id="login-pass" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')doLogin()">
+    <div class="login-error" id="login-error">❌ بيانات الدخول غير صحيحة</div>
+    <br>
+    <button class="login-btn" onclick="doLogin()" id="login-btn-text">دخول</button>
+    <p style="margin-top:16px;font-size:0.78rem;color:var(--gray)">
+      <a href="#" onclick="hideAdmin()" style="color:var(--pink);font-weight:700;text-decoration:none" id="back-site">← العودة للموقع</a>
+    </p>
+  </div>
+</div>
+
+<!-- ── DASHBOARD ── -->
+<div id="dashboard-page">
+  <nav class="dash-nav">
+    <div class="dash-nav-inner">
+      <span class="dash-logo">🎨 لوحة الحجوزات</span>
+      <div class="dash-nav-right">
+        <button class="dash-btn dash-btn-green" onclick="exportXLSX()" id="exp-xlsx">⬇ Excel</button>
+        <button class="dash-btn dash-btn-outline" onclick="exportCSV()" id="exp-csv">⬇ CSV</button>
+        <button class="lang-btn" onclick="toggleLang()" style="font-size:0.8rem">EN</button>
+        <button class="dash-btn dash-btn-danger" onclick="doLogout()" id="logout-btn">خروج</button>
+      </div>
+    </div>
+  </nav>
+  <div class="dash-content">
+    <!-- Stats -->
+    <div class="stats-row" id="stats-row"></div>
+    <!-- Calendar -->
+    <div class="calendar-wrap">
+      <div class="cal-header">
+        <h3 id="cal-month-label">يونيو 2025</h3>
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="calNav(-1)">‹</button>
+          <button class="cal-nav-btn" onclick="calNav(1)">›</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <!-- Filters -->
+    <div class="filters-bar">
+      <span class="filter-label" id="fl-search">بحث:</span>
+      <input class="filter-input" type="text" id="fl-name" placeholder="اسم العميل..." oninput="applyFilters()" style="flex:1;min-width:140px">
+      <input class="filter-input" type="text" id="fl-phone" placeholder="رقم الهاتف..." oninput="applyFilters()" style="width:160px">
+      <input class="filter-input" type="date" id="fl-date-from" oninput="applyFilters()" title="من تاريخ">
+      <span style="font-size:0.8rem;color:var(--gray)">→</span>
+      <input class="filter-input" type="date" id="fl-date-to" oninput="applyFilters()" title="إلى تاريخ">
+      <select class="filter-input" id="fl-status" onchange="applyFilters()" style="width:140px">
+        <option value="" id="fl-st-all">كل الحالات</option>
+        <option value="pending" id="fl-st-p">قيد الانتظار</option>
+        <option value="confirmed" id="fl-st-c">مؤكد</option>
+        <option value="cancelled" id="fl-st-x">ملغى</option>
+      </select>
+      <button class="clear-filters" onclick="clearFilters()" id="fl-clear">مسح الفلاتر ✕</button>
+    </div>
+    <!-- Table -->
+    <div class="table-wrap">
+      <div class="table-header">
+        <h3 id="tbl-title">الحجوزات</h3>
+        <span class="result-count" id="result-count"></span>
+      </div>
+      <div class="table-scroll">
+        <table id="bookings-table">
+          <thead>
+            <tr>
+              <th onclick="sortBy('id')"># <span class="sort-icon" id="sort-id"></span></th>
+              <th onclick="sortBy('name')" id="th-name">الاسم <span class="sort-icon" id="sort-name"></span></th>
+              <th onclick="sortBy('phone')" id="th-phone">الهاتف <span class="sort-icon" id="sort-phone"></span></th>
+              <th onclick="sortBy('date')" id="th-date">التاريخ <span class="sort-icon" id="sort-date"></span></th>
+              <th onclick="sortBy('time')" id="th-time">الوقت <span class="sort-icon" id="sort-time"></span></th>
+              <th onclick="sortBy('location')" id="th-location">المكان <span class="sort-icon" id="sort-location"></span></th>
+              <th onclick="sortBy('children')" id="th-children">عدد الأطفال <span class="sort-icon" id="sort-children"></span></th>
+              <th onclick="sortBy('type')" id="th-type">النوع <span class="sort-icon" id="sort-type"></span></th>
+              <th onclick="sortBy('status')" id="th-status">الحالة <span class="sort-icon" id="sort-status"></span></th>
+              <th id="th-actions">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-tbody"></tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="empty-state" style="display:none">
+        <div class="big">📋</div>
+        <p id="empty-msg">لا توجد حجوزات بعد</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <h3 id="edit-modal-title">✏️ تعديل الحجز</h3>
+    <input type="hidden" id="edit-id">
+    <div class="form-row">
+      <div class="form-group"><label id="e-lbl-name">الاسم</label><input class="login-field" type="text" id="e-name" style="margin:0"></div>
+      <div class="form-group"><label id="e-lbl-phone">الهاتف</label><input class="login-field" type="tel" id="e-phone" style="margin:0"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label id="e-lbl-date">التاريخ</label><input class="login-field" type="date" id="e-date" style="margin:0"></div>
+      <div class="form-group"><label id="e-lbl-time">الوقت</label><input class="login-field" type="time" id="e-time" style="margin:0"></div>
+    </div>
+    <div class="form-group"><label id="e-lbl-location">المكان</label><input class="login-field" type="text" id="e-location" style="margin:0;margin-bottom:12px"></div>
+    <div class="form-row">
+      <div class="form-group"><label id="e-lbl-children">عدد الأطفال</label><input class="login-field" type="number" id="e-children" min="1" style="margin:0"></div>
+      <div class="form-group">
+        <label id="e-lbl-status">الحالة</label>
+        <select class="login-field" id="e-status" style="margin:0">
+          <option value="pending" id="e-st-p">قيد الانتظار</option>
+          <option value="confirmed" id="e-st-c">مؤكد</option>
+          <option value="cancelled" id="e-st-x">ملغى</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label id="e-lbl-notes">ملاحظات</label>
+      <textarea class="login-field" id="e-notes" style="margin:0;min-height:70px"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" onclick="closeModal()" id="e-cancel">إلغاء</button>
+      <button class="modal-btn modal-btn-save" onclick="saveEdit()" id="e-save">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   ⚙️  SITE CONFIG — edit these values for your business
+   ════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  // Booking notification emails — every new booking is sent to BOTH of these
+  notifyEmailPrimary: 'ahmedraafatalkalamawy@gmail.com',
+  notifyEmailCC: 'Macrina.mamdouh22@gmail.com',
+
+  // Paste your Google Apps Script Web App URL here to auto-save every
+  // booking as a new row in a Google Sheet (see README.md for setup steps).
+  // Leave as '' to disable Google Sheet saving.
+  googleSheetWebhookURL: '',
+
+  // Change these before going live! Anyone can view your page source,
+  // so this is NOT secure — it only hides the dashboard from casual visitors.
+  adminUser: 'admin',
+  adminPass: 'face2024!'
+};
+/* ════════════════════════════════════════════════════════════ */
+
+/* ─────────── TRANSLATIONS ─────────── */
+const T = {
+  ar: {
+    logoText:'🎨 Maci\'s Magic Brushes', navServices:'خدماتنا', navGallery:'معرض الأعمال',
+    navBooking:'احجز الآن', navContact:'تواصل معنا', langBtn:'EN',
+    heroTag:'🌟 رسامة محترفة للأطفال',
+    heroH1:'نحوّل وجوه أطفالك إلى <span class="accent">لوحات فنية رائعة</span> ✨',
+    heroP:'نُضيف البهجة والسحر إلى أعياد الميلاد والمدارس والمهرجانات والمناسبات العائلية. ألوان آمنة 100% وألوان طبيعية لا تؤذي بشرة طفلك.',
+    heroBtn1:'📅 احجز الآن', heroBtn2:'💬 واتساب', heroBtn3:'اكتشف خدماتنا',
+    art1:'أسود مفترس', art2:'فراشة رقيقة', art3:'قطة لطيفة', art4:'أميرة ساحرة',
+    srvTag:'✨ ما نقدمه', srvTitle:'خدماتنا المتميزة',
+    srvSub:'نوفر تجربة إبداعية آمنة وممتعة لأطفالك في جميع المناسبات',
+    s1Title:'أعياد الميلاد',s1Desc:'نجعل حفلة عيد ميلاد طفلك لا تُنسى برسومات مبهجة تناسب الطابع والتيمة',s1Price:'🎈 ابتداءً من 200 ج.م / ساعة',
+    s2Title:'الفعاليات المدرسية',s2Desc:'نشارك في الأيام المفتوحة والرحلات والاحتفالات المدرسية بطاقة إيجابية وإبداعية',s2Price:'🎈 أسعار خاصة للمدارس',
+    s3Title:'المهرجانات والمعارض',s3Desc:'خدمة احترافية لفعاليات المهرجانات بكوادر متعددة وتنسيق كامل',s3Price:'🎈 تسعيرة خاصة حسب الطلب',
+    s4Title:'المناسبات العائلية',s4Desc:'أعراس وخطبة وتجمعات عائلية — نجعل الأطفال سعداء والآباء مرتاحين',s4Price:'🎈 ابتداءً من 150 ج.م / ساعة',
+    s5Title:'الفعاليات الكنسية',s5Desc:'نزيّن وجوه أطفال الكنيسة برموز روحية جميلة في الأعياد والرحلات والمخيمات المسيحية',s5Price:'🕊️ أسعار خاصة للكنائس',
+    galTag:'📸 إبداعاتنا',galTitle:'معرض الأعمال',galSub:'أعمال فنية متنوعة — من الشخصيات المرحة إلى الرموز الروحية الجميلة للكنيسة',
+    whyTag:'💖 لماذا نحن؟',whyTitle:'نضمن لك أفضل تجربة',whySub:'نحرص على راحة الأطفال وسلامتهم في كل لحظة',
+    w1:'ألوان آمنة 100%',w1d:'نستخدم فقط ألوان طبيعية معتمدة لا تسبب أي تهيج لبشرة الأطفال',
+    w2:'سرعة في الرسم',w2d:'نرسم تصميم جميل في أقل من 5 دقائق حتى لا يملّ الأطفال من الانتظار',
+    w3:'خبرة 3+ سنوات',w3d:'رسامات محترفات بخبرة 3 سنوات في التعامل مع الأطفال من كل الأعمار',
+    w4:'سهلة الإزالة',w4d:'تُمسح الألوان بسهولة بالماء والصابون دون أي تلوين للبشرة',
+    bookTag:'📅 احجز مكانك',bookTitle:'احجز الآن — مكانك محجوز!',
+    bookDesc:'أرسلي تفاصيل مناسبتك وسنتواصل معكِ خلال 24 ساعة لتأكيد الحجز.',
+    step1:'أرسلي تفاصيل مناسبتك في النموذج',step2:'نتواصل معك للتأكيد خلال 24 ساعة',
+    step3:'نصل إليك في الموعد المحدد تماماً',step4:'استمتعي بسعادة أطفالك 🎉',
+    formTitle:'🎨 نموذج الحجز',
+    lblName:'الاسم الكامل *',lblPhone:'رقم الهاتف *',lblDate:'تاريخ المناسبة *',
+    lblTime:'وقت المناسبة *',lblLocation:'مكان المناسبة *',lblChildren:'عدد الأطفال *',
+    lblType:'نوع المناسبة',lblNotes:'ملاحظات إضافية',
+    fTypePh:'اختر نوع المناسبة',fType1:'عيد ميلاد',fType2:'فعالية مدرسية',fType3:'مهرجان',fType4:'تجمع عائلي',fType5:'فعالية كنسية',
+    formSubmit:'🎨 أرسل طلب الحجز',
+    successMsg:'✅ تم إرسال طلبك بنجاح! سنتواصل معك خلال 24 ساعة لتأكيد الحجز.',
+    contTag:'📞 تواصل معنا',contTitle:'نحن دائماً هنا لك',contSub:'تواصلي معنا عبر أي وسيلة تفضلينها',
+    c1Lbl:'واتساب',c2Lbl:'الهاتف',c3Lbl:'البريد الإلكتروني',c4Lbl:'إنستغرام',
+    loginTitle:'لوحة التحكم',loginSub:'أدخل بيانات الدخول للمتابعة',loginBtn:'دخول',
+    loginError:'❌ بيانات الدخول غير صحيحة',backSite:'← العودة للموقع',
+    statTotal:'إجمالي الحجوزات',statConfirmed:'مؤكدة',statPending:'قيد الانتظار',statChildren:'إجمالي الأطفال',
+    expXlsx:'⬇ Excel',expCsv:'⬇ CSV',logoutBtn:'خروج',
+    flSearch:'بحث:',flNamePh:'اسم العميل...',flPhonePh:'رقم الهاتف...',
+    flStAll:'كل الحالات',flStP:'قيد الانتظار',flStC:'مؤكد',flStX:'ملغى',flClear:'مسح الفلاتر ✕',
+    tblTitle:'الحجوزات',emptyMsg:'لا توجد حجوزات بعد',
+    thName:'الاسم',thPhone:'الهاتف',thDate:'التاريخ',thTime:'الوقت',
+    thLocation:'المكان',thChildren:'عدد الأطفال',thType:'النوع',thStatus:'الحالة',thActions:'إجراءات',
+    statusPending:'قيد الانتظار',statusConfirmed:'مؤكد',statusCancelled:'ملغى',
+    editTitle:'✏️ تعديل الحجز',eLblName:'الاسم',eLblPhone:'الهاتف',eLblDate:'التاريخ',
+    eLblTime:'الوقت',eLblLocation:'المكان',eLblChildren:'عدد الأطفال',eLblStatus:'الحالة',eLblNotes:'ملاحظات',
+    eStP:'قيد الانتظار',eStC:'مؤكد',eStX:'ملغى',eCancel:'إلغاء',eSave:'💾 حفظ',
+    toastSaved:'✅ تم الحفظ بنجاح',toastDeleted:'🗑 تم الحذف',toastBooked:'✅ تم إرسال الحجز',
+    conflictMsg:'⚠️ يوجد حجز آخر في نفس التاريخ والوقت! هل تريد المتابعة؟',
+    days:['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],
+    months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+  },
+  en: {
+    logoText:'🎨 Maci\'s Magic Brushes', navServices:'Services', navGallery:'Gallery',
+    navBooking:'Book Now', navContact:'Contact', langBtn:'عربي',
+    heroTag:'🌟 Professional Children\'s Face Painter',
+    heroH1:'Turning your children\'s faces into <span class="accent">magical works of art</span> ✨',
+    heroP:'Adding joy and magic to birthdays, school events, festivals, and family occasions. 100% safe, dermatologist-approved colors that are gentle on your child\'s skin.',
+    heroBtn1:'📅 Book Now', heroBtn2:'💬 WhatsApp', heroBtn3:'Explore Our Services',
+    art1:'Fierce Lion',art2:'Delicate Butterfly',art3:'Sweet Cat',art4:'Enchanted Princess',
+    srvTag:'✨ What We Offer',srvTitle:'Our Services',
+    srvSub:'We provide a safe and fun creative experience for your children at every occasion',
+    s1Title:'Birthday Parties',s1Desc:'Make your child\'s birthday unforgettable with vibrant designs that match any theme',s1Price:'🎈 From 200 EGP / hour',
+    s2Title:'School Events',s2Desc:'We join open days, trips, and school celebrations with positive energy and creativity',s2Price:'🎈 Special school rates',
+    s3Title:'Festivals & Fairs',s3Desc:'Professional service for festival events with multiple artists and full coordination',s3Price:'🎈 Custom pricing available',
+    s4Title:'Family Occasions',s4Desc:'Weddings, engagements, family gatherings — kids stay happy, parents stay relaxed',s4Price:'🎈 From 150 EGP / hour',
+    s5Title:'Church Events',s5Desc:'Beautiful spiritual face designs for church celebrations, camps, and Christian youth events',s5Price:'🕊️ Special rates for churches',
+    galTag:'📸 Our Work',galTitle:'Gallery',galSub:'A mix of fun characters and beautiful spiritual designs for church events',
+    whyTag:'💖 Why Us?',whyTitle:'We Guarantee the Best Experience',whySub:'We prioritize every child\'s comfort and safety',
+    w1:'100% Safe Colors',w1d:'We only use certified natural face paints that cause no irritation to children\'s skin',
+    w2:'Fast Application',w2d:'A beautiful design in under 5 minutes so children don\'t get restless waiting',
+    w3:'3+ Years Experience',w3d:'Professional artist with 3 years of experience working with children of all ages',
+    w4:'Easy to Remove',w4d:'Colors wash off easily with soap and water without staining the skin',
+    bookTag:'📅 Book Your Spot',bookTitle:'Book Now — Your Spot Is Reserved!',
+    bookDesc:'Send us your event details and we\'ll contact you within 24 hours to confirm.',
+    step1:'Fill in your event details in the form',step2:'We contact you to confirm within 24 hours',
+    step3:'We arrive at your event right on time',step4:'Enjoy your children\'s happiness 🎉',
+    formTitle:'🎨 Booking Form',
+    lblName:'Full Name *',lblPhone:'Phone Number *',lblDate:'Event Date *',
+    lblTime:'Event Time *',lblLocation:'Event Location *',lblChildren:'Number of Children *',
+    lblType:'Event Type',lblNotes:'Additional Notes',
+    fTypePh:'Select event type',fType1:'Birthday Party',fType2:'School Event',fType3:'Festival',fType4:'Family Gathering',fType5:'Church Event',
+    formSubmit:'🎨 Send Booking Request',
+    successMsg:'✅ Your request was sent! We\'ll contact you within 24 hours to confirm.',
+    contTag:'📞 Contact Us',contTitle:'We\'re Always Here for You',contSub:'Reach us through your preferred channel',
+    c1Lbl:'WhatsApp',c2Lbl:'Phone',c3Lbl:'Email',c4Lbl:'Instagram',
+    loginTitle:'Admin Dashboard',loginSub:'Enter your credentials to continue',loginBtn:'Log In',
+    loginError:'❌ Invalid username or password',backSite:'← Back to Website',
+    statTotal:'Total Bookings',statConfirmed:'Confirmed',statPending:'Pending',statChildren:'Total Children',
+    expXlsx:'⬇ Excel',expCsv:'⬇ CSV',logoutBtn:'Log Out',
+    flSearch:'Search:',flNamePh:'Customer name...',flPhonePh:'Phone number...',
+    flStAll:'All Statuses',flStP:'Pending',flStC:'Confirmed',flStX:'Cancelled',flClear:'Clear Filters ✕',
+    tblTitle:'Bookings',emptyMsg:'No bookings yet',
+    thName:'Name',thPhone:'Phone',thDate:'Date',thTime:'Time',
+    thLocation:'Location',thChildren:'Children',thType:'Type',thStatus:'Status',thActions:'Actions',
+    statusPending:'Pending',statusConfirmed:'Confirmed',statusCancelled:'Cancelled',
+    editTitle:'✏️ Edit Booking',eLblName:'Name',eLblPhone:'Phone',eLblDate:'Date',
+    eLblTime:'Time',eLblLocation:'Location',eLblChildren:'Children',eLblStatus:'Status',eLblNotes:'Notes',
+    eStP:'Pending',eStC:'Confirmed',eStX:'Cancelled',eCancel:'Cancel',eSave:'💾 Save',
+    toastSaved:'✅ Saved successfully',toastDeleted:'🗑 Deleted',toastBooked:'✅ Booking sent',
+    conflictMsg:'⚠️ There\'s another booking at the same date and time! Continue anyway?',
+    days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    months:['January','February','March','April','May','June','July','August','September','October','November','December']
+  }
+};
+
+let lang = 'ar';
+let bookings = JSON.parse(localStorage.getItem('fp_bookings') || '[]');
+let filtered = [];
+let sortCol = 'date', sortDir = 1;
+let calYear, calMonth;
+const now = new Date();
+calYear = now.getFullYear(); calMonth = now.getMonth();
+
+/* ─── LANGUAGE ─── */
+function applyLang() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.body.classList.toggle('en', lang === 'en');
+  document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  const set = (id, val) => { const el = document.getElementById(id); if(el) el.innerHTML = val; };
+  set('nav-logo-text', t.logoText);
+  set('nav-services', t.navServices); set('nav-gallery', t.navGallery);
+  set('nav-booking', t.navBooking); set('nav-contact', t.navContact);
+  document.querySelectorAll('.lang-btn').forEach(b => b.textContent = t.langBtn);
+  set('mnav-services', t.navServices); set('mnav-gallery', t.navGallery);
+  set('mnav-booking', t.navBooking); set('mnav-contact', t.navContact);
+  set('mnav-lang', t.langBtn);
+  set('hero-tag', t.heroTag); set('hero-h1', t.heroH1); set('hero-p', t.heroP);
+  set('hero-btn1', t.heroBtn1); set('hero-btn2', t.heroBtn2); set('hero-btn3', t.heroBtn3);
+  set('art1',t.art1);set('art2',t.art2);set('art3',t.art3);set('art4',t.art4);
+  set('srv-tag',t.srvTag);set('srv-title',t.srvTitle);set('srv-sub',t.srvSub);
+  set('s1-title',t.s1Title);set('s1-desc',t.s1Desc);set('s1-price',t.s1Price);
+  set('s2-title',t.s2Title);set('s2-desc',t.s2Desc);set('s2-price',t.s2Price);
+  set('s3-title',t.s3Title);set('s3-desc',t.s3Desc);set('s3-price',t.s3Price);
+  set('s4-title',t.s4Title);set('s4-desc',t.s4Desc);set('s4-price',t.s4Price);
+  set('s5-title',t.s5Title);set('s5-desc',t.s5Desc);set('s5-price',t.s5Price);
+  set('gal-tag',t.galTag);set('gal-title',t.galTitle);set('gal-sub',t.galSub);
+  set('why-tag',t.whyTag);set('why-title',t.whyTitle);set('why-sub',t.whySub);
+  set('w1',t.w1);set('w1d',t.w1d);set('w2',t.w2);set('w2d',t.w2d);
+  set('w3',t.w3);set('w3d',t.w3d);set('w4',t.w4);set('w4d',t.w4d);
+  set('book-tag',t.bookTag);set('book-title',t.bookTitle);set('book-desc',t.bookDesc);
+  set('step1',t.step1);set('step2',t.step2);set('step3',t.step3);set('step4',t.step4);
+  set('form-title',t.formTitle);
+  set('lbl-name',t.lblName);set('lbl-phone',t.lblPhone);set('lbl-date',t.lblDate);
+  set('lbl-time',t.lblTime);set('lbl-location',t.lblLocation);set('lbl-children',t.lblChildren);
+  set('lbl-type',t.lblType);set('lbl-notes',t.lblNotes);
+  set('f-type-ph',t.fTypePh);set('f-type-1',t.fType1);set('f-type-2',t.fType2);
+  set('f-type-3',t.fType3);set('f-type-4',t.fType4);set('f-type-5',t.fType5);
+  set('form-submit-btn',t.formSubmit);
+  set('success-msg',t.successMsg);
+  set('cont-tag',t.contTag);set('cont-title',t.contTitle);set('cont-sub',t.contSub);
+  set('c1-lbl',t.c1Lbl);set('c2-lbl',t.c2Lbl);set('c3-lbl',t.c3Lbl);set('c4-lbl',t.c4Lbl);
+  set('login-title',t.loginTitle);set('login-sub',t.loginSub);
+  set('login-btn-text',t.loginBtn);set('login-error',t.loginError);set('back-site',t.backSite);
+  set('exp-xlsx',t.expXlsx);set('exp-csv',t.expCsv);set('logout-btn',t.logoutBtn);
+  set('fl-search',t.flSearch);
+  const flName = document.getElementById('fl-name'); if(flName) flName.placeholder = t.flNamePh;
+  const flPhone = document.getElementById('fl-phone'); if(flPhone) flPhone.placeholder = t.flPhonePh;
+  set('fl-st-all',t.flStAll);set('fl-st-p',t.flStP);set('fl-st-c',t.flStC);set('fl-st-x',t.flStX);
+  set('fl-clear',t.flClear);set('tbl-title',t.tblTitle);set('empty-msg',t.emptyMsg);
+  set('th-name',t.thName+' <span class="sort-icon" id="sort-name"></span>');
+  set('th-phone',t.thPhone+' <span class="sort-icon" id="sort-phone"></span>');
+  set('th-date',t.thDate+' <span class="sort-icon" id="sort-date"></span>');
+  set('th-time',t.thTime+' <span class="sort-icon" id="sort-time"></span>');
+  set('th-location',t.thLocation+' <span class="sort-icon" id="sort-location"></span>');
+  set('th-children',t.thChildren+' <span class="sort-icon" id="sort-children"></span>');
+  set('th-type',t.thType+' <span class="sort-icon" id="sort-type"></span>');
+  set('th-status',t.thStatus+' <span class="sort-icon" id="sort-status"></span>');
+  set('th-actions',t.thActions);
+  set('edit-modal-title',t.editTitle);
+  set('e-lbl-name',t.eLblName);set('e-lbl-phone',t.eLblPhone);set('e-lbl-date',t.eLblDate);
+  set('e-lbl-time',t.eLblTime);set('e-lbl-location',t.eLblLocation);set('e-lbl-children',t.eLblChildren);
+  set('e-lbl-status',t.eLblStatus);set('e-lbl-notes',t.eLblNotes);
+  set('e-st-p',t.eStP);set('e-st-c',t.eStC);set('e-st-x',t.eStX);
+  set('e-cancel',t.eCancel);set('e-save',t.eSave);
+  renderTable(); renderCalendar(); renderStats();
+}
+
+function toggleLang() {
+  lang = lang === 'ar' ? 'en' : 'ar';
+  applyLang();
+}
+
+/* ─── NAV ─── */
+function toggleMobile() {
+  const m = document.getElementById('mobile-menu');
+  m.classList.toggle('open');
+}
+
+/* ─── BOOKING FORM ─── */
+async function submitBooking(e) {
+  e.preventDefault();
+  const t = T[lang];
+  const date = document.getElementById('f-date').value;
+  const time = document.getElementById('f-time').value;
+  const conflict = bookings.find(b => b.date === date && b.time === time && b.status !== 'cancelled');
+  if (conflict) {
+    if (!confirm(t.conflictMsg)) return;
+  }
+  const b = {
+    id: Date.now(),
+    name: document.getElementById('f-name').value,
+    phone: document.getElementById('f-phone').value,
+    date, time,
+    location: document.getElementById('f-location').value,
+    children: parseInt(document.getElementById('f-children').value) || 0,
+    type: document.getElementById('f-type').value,
+    notes: document.getElementById('f-notes').value,
+    status: 'pending',
+    created: new Date().toISOString()
+  };
+
+  // Always save locally first so it shows up in the admin dashboard
+  // even if the network requests below fail or are offline.
+  bookings.push(b);
+  saveBookings();
+
+  const submitBtn = document.getElementById('form-submit-btn');
+  const originalLabel = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = lang === 'ar' ? '⏳ جاري الإرسال...' : '⏳ Sending...';
+
+  await Promise.allSettled([
+    sendBookingEmail(b),
+    saveToGoogleSheet(b)
+  ]);
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = originalLabel;
+
+  document.getElementById('booking-form').reset();
+  document.getElementById('success-msg').style.display = 'block';
+  setTimeout(() => document.getElementById('success-msg').style.display = 'none', 5000);
+  showToast(t.toastBooked);
+  applyFilters(); renderCalendar(); renderStats();
+}
+
+/* Sends a notification email to both business addresses via FormSubmit.
+   First-time setup: FormSubmit emails a confirmation link to
+   CONFIG.notifyEmailPrimary the first time a booking is submitted —
+   click it once to activate delivery. See README.md. */
+async function sendBookingEmail(b) {
+  try {
+    await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(CONFIG.notifyEmailPrimary)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: `🎨 New Booking Request — ${b.name}`,
+        _cc: CONFIG.notifyEmailCC,
+        _template: 'table',
+        'Name': b.name,
+        'Phone': b.phone,
+        'Date': b.date,
+        'Time': b.time,
+        'Location': b.location,
+        'Number of Children': b.children,
+        'Event Type': b.type || '-',
+        'Notes': b.notes || '-',
+        'Submitted At': b.created
+      })
+    });
+  } catch (err) {
+    console.error('Booking email failed to send:', err);
+  }
+}
+
+/* Appends the booking as a new row in a Google Sheet via a Google Apps
+   Script Web App (acts as a free serverless backend for static hosting
+   like GitHub Pages). Configure CONFIG.googleSheetWebhookURL — see README.md. */
+async function saveToGoogleSheet(b) {
+  if (!CONFIG.googleSheetWebhookURL) return;
+  try {
+    // 'no-cors' is required because Apps Script web apps don't return
+    // CORS headers; the request still executes server-side either way.
+    await fetch(CONFIG.googleSheetWebhookURL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(b)
+    });
+  } catch (err) {
+    console.error('Google Sheet save failed:', err);
+  }
+}
+
+
+/* ─── ADMIN AUTH ─── */
+const ADMIN_USER = CONFIG.adminUser;
+const ADMIN_PASS = CONFIG.adminPass;
+
+function showAdmin() {
+  document.getElementById('public-site').style.display = 'none';
+  document.getElementById('admin-page').classList.add('active');
+  document.getElementById('dashboard-page').classList.remove('active');
+}
+function hideAdmin() {
+  document.getElementById('public-site').style.display = '';
+  document.getElementById('admin-page').classList.remove('active');
+  document.getElementById('dashboard-page').classList.remove('active');
+}
+function doLogin() {
+  const u = document.getElementById('login-user').value;
+  const p = document.getElementById('login-pass').value;
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    document.getElementById('login-error').style.display = 'none';
+    document.getElementById('admin-page').classList.remove('active');
+    document.getElementById('dashboard-page').classList.add('active');
+    document.getElementById('public-site').style.display = 'none';
+    applyFilters(); renderCalendar(); renderStats();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+function doLogout() {
+  document.getElementById('dashboard-page').classList.remove('active');
+  document.getElementById('public-site').style.display = '';
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+}
+
+/* ─── DATA ─── */
+function saveBookings() {
+  localStorage.setItem('fp_bookings', JSON.stringify(bookings));
+}
+
+/* ─── STATS ─── */
+function renderStats() {
+  const t = T[lang];
+  const total = bookings.length;
+  const confirmed = bookings.filter(b=>b.status==='confirmed').length;
+  const pending = bookings.filter(b=>b.status==='pending').length;
+  const children = bookings.reduce((s,b)=>s+(b.children||0),0);
+  const colors = ['var(--pink)','var(--teal)','var(--yellow)','var(--purple)'];
+  const stats = [
+    {num:total,lbl:t.statTotal,c:colors[0]},
+    {num:confirmed,lbl:t.statConfirmed,c:colors[1]},
+    {num:pending,lbl:t.statPending,c:colors[2]},
+    {num:children,lbl:t.statChildren,c:colors[3]}
+  ];
+  document.getElementById('stats-row').innerHTML = stats.map(s =>
+    `<div class="stat-card"><div class="num" style="color:${s.c}">${s.num}</div><div class="lbl">${s.lbl}</div></div>`
+  ).join('');
+}
+
+/* ─── CALENDAR ─── */
+function renderCalendar() {
+  const t = T[lang];
+  const d = new Date(calYear, calMonth, 1);
+  document.getElementById('cal-month-label').textContent = t.months[calMonth] + ' ' + calYear;
+  const dayNames = t.days;
+  const firstDay = d.getDay();
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const bookedDates = new Set(bookings.map(b=>b.date));
+  const todayStr = now.toISOString().slice(0,10);
+  let html = dayNames.map(n=>`<div class="cal-day-name">${n.slice(0,1)}</div>`).join('');
+  for(let i=0;i<firstDay;i++) html += `<div class="cal-day other-month"></div>`;
+  for(let d2=1;d2<=daysInMonth;d2++) {
+    const dateStr = `${calYear}-${String(calMonth+1).padStart(2,'0')}-${String(d2).padStart(2,'0')}`;
+    const isToday = dateStr===todayStr;
+    const hasBooking = bookedDates.has(dateStr);
+    html += `<div class="cal-day${isToday?' today':''}${hasBooking?' has-booking':''}" onclick="filterByDate('${dateStr}')" title="${dateStr}">${d2}</div>`;
+  }
+  document.getElementById('cal-grid').innerHTML = html;
+}
+function calNav(dir) { calMonth += dir; if(calMonth>11){calMonth=0;calYear++;}if(calMonth<0){calMonth=11;calYear--;} renderCalendar(); }
+function filterByDate(d) {
+  document.getElementById('fl-date-from').value = d;
+  document.getElementById('fl-date-to').value = d;
+  applyFilters();
+  document.getElementById('bookings-table').scrollIntoView({behavior:'smooth'});
+}
+
+/* ─── TABLE ─── */
+function applyFilters() {
+  const name = document.getElementById('fl-name').value.toLowerCase();
+  const phone = document.getElementById('fl-phone').value;
+  const from = document.getElementById('fl-date-from').value;
+  const to = document.getElementById('fl-date-to').value;
+  const status = document.getElementById('fl-status').value;
+  filtered = bookings.filter(b => {
+    if(name && !b.name.toLowerCase().includes(name)) return false;
+    if(phone && !b.phone.includes(phone)) return false;
+    if(from && b.date < from) return false;
+    if(to && b.date > to) return false;
+    if(status && b.status !== status) return false;
+    return true;
+  });
+  filtered.sort((a,b2)=>{
+    let va=a[sortCol]||'', vb=b2[sortCol]||'';
+    if(typeof va==='number'||!isNaN(va)) { va=Number(va); vb=Number(vb); }
+    return va<vb?-sortDir:va>vb?sortDir:0;
+  });
+  renderTable();
+}
+function sortBy(col) {
+  if(sortCol===col) sortDir*=-1; else {sortCol=col;sortDir=1;}
+  ['id','name','phone','date','time','location','children','type','status'].forEach(c=>{
+    const el=document.getElementById('sort-'+c);if(el)el.textContent='';
+  });
+  const el=document.getElementById('sort-'+col);
+  if(el) el.textContent=sortDir===1?'▲':'▼';
+  applyFilters();
+}
+function renderTable() {
+  const t = T[lang];
+  const tbody = document.getElementById('bookings-tbody');
+  const count = document.getElementById('result-count');
+  if(!filtered.length) {
+    tbody.innerHTML='';
+    document.getElementById('empty-state').style.display='block';
+    count.textContent='';
+    return;
+  }
+  document.getElementById('empty-state').style.display='none';
+  count.textContent = `${filtered.length} / ${bookings.length}`;
+  const statusLabel = { pending: t.statusPending, confirmed: t.statusConfirmed, cancelled: t.statusCancelled };
+  const statusClass = { pending:'status-pending', confirmed:'status-confirmed', cancelled:'status-cancelled' };
+  tbody.innerHTML = filtered.map(b => `
+    <tr>
+      <td style="color:var(--gray);font-size:0.78rem">#${b.id.toString().slice(-5)}</td>
+      <td><b>${esc(b.name)}</b></td>
+      <td>${esc(b.phone)}</td>
+      <td>${b.date}</td>
+      <td>${b.time||'-'}</td>
+      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis">${esc(b.location)}</td>
+      <td style="text-align:center">${b.children||0}</td>
+      <td>${esc(b.type||'-')}</td>
+      <td><span class="status-badge ${statusClass[b.status]||'status-pending'}">${statusLabel[b.status]||b.status}</span></td>
+      <td>
+        <button class="action-btn edit-btn" onclick="openEdit(${b.id})" title="Edit">✏️</button>
+        <button class="action-btn del-btn" onclick="deleteBooking(${b.id})" title="Delete">🗑</button>
+      </td>
+    </tr>
+  `).join('');
+}
+function esc(s) { return String(s||'').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function clearFilters() {
+  ['fl-name','fl-phone','fl-date-from','fl-date-to'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('fl-status').value='';
+  applyFilters();
+}
+
+/* ─── EDIT ─── */
+function openEdit(id) {
+  const b = bookings.find(x=>x.id===id);
+  if(!b) return;
+  document.getElementById('edit-id').value=id;
+  document.getElementById('e-name').value=b.name;
+  document.getElementById('e-phone').value=b.phone;
+  document.getElementById('e-date').value=b.date;
+  document.getElementById('e-time').value=b.time||'';
+  document.getElementById('e-location').value=b.location;
+  document.getElementById('e-children').value=b.children||'';
+  document.getElementById('e-status').value=b.status;
+  document.getElementById('e-notes').value=b.notes||'';
+  document.getElementById('edit-modal').classList.add('open');
+}
+function closeModal() { document.getElementById('edit-modal').classList.remove('open'); }
+function saveEdit() {
+  const t = T[lang];
+  const id = parseInt(document.getElementById('edit-id').value);
+  const idx = bookings.findIndex(b=>b.id===id);
+  if(idx<0) return;
+  bookings[idx] = {...bookings[idx],
+    name: document.getElementById('e-name').value,
+    phone: document.getElementById('e-phone').value,
+    date: document.getElementById('e-date').value,
+    time: document.getElementById('e-time').value,
+    location: document.getElementById('e-location').value,
+    children: parseInt(document.getElementById('e-children').value)||0,
+    status: document.getElementById('e-status').value,
+    notes: document.getElementById('e-notes').value
+  };
+  saveBookings(); closeModal(); applyFilters(); renderCalendar(); renderStats();
+  showToast(t.toastSaved);
+}
+function deleteBooking(id) {
+  const t = T[lang];
+  if(!confirm(lang==='ar'?'هل أنت متأكد من حذف هذا الحجز؟':'Delete this booking?')) return;
+  bookings = bookings.filter(b=>b.id!==id);
+  saveBookings(); applyFilters(); renderCalendar(); renderStats();
+  showToast(t.toastDeleted);
+}
+
+/* ─── EXPORT ─── */
+function exportXLSX() {
+  const t = T[lang];
+  const headers = [t.thName,t.thPhone,t.thDate,t.thTime,t.thLocation,t.thChildren,t.thType,t.thStatus,'Notes','Created'];
+  const rows = bookings.map(b=>[b.name,b.phone,b.date,b.time||'',b.location,b.children,b.type||'',b.status,b.notes||'',b.created||'']);
+  const ws = XLSX.utils.aoa_to_sheet([headers,...rows]);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Bookings');
+  ws['!cols'] = headers.map(()=>({wch:20}));
+  XLSX.writeFile(wb, 'bookings.xlsx');
+}
+function exportCSV() {
+  const t = T[lang];
+  const headers = [t.thName,t.thPhone,t.thDate,t.thTime,t.thLocation,t.thChildren,t.thType,t.thStatus,'Notes'];
+  const rows = bookings.map(b=>[b.name,b.phone,b.date,b.time||'',b.location,b.children,b.type||'',b.status,b.notes||'']);
+  const csv = [headers,...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob = new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bookings.csv';a.click();
+}
+
+/* ─── TOAST ─── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+/* ─── SEED DATA for demo ─── */
+function seedDemoData() {
+  if(bookings.length>0) return;
+  const demos=[
+    {id:Date.now()-5,name:'سارة أحمد',phone:'01012345678',date:'2025-07-15',time:'16:00',location:'مدينة نصر، القاهرة',children:15,type:'عيد ميلاد',notes:'تيمة أميرات',status:'confirmed'},
+    {id:Date.now()-4,name:'منى خالد',phone:'01198765432',date:'2025-07-20',time:'10:00',location:'مدرسة النيل الدولية، المعادي',children:80,type:'فعالية مدرسية',notes:'',status:'pending'},
+    {id:Date.now()-3,name:'مريم جرجس',phone:'01556677889',date:'2025-07-25',time:'14:00',location:'كنيسة مار جرجس، شبرا',children:40,type:'فعالية كنسية',notes:'رسومات صليب وحمامة وقلب',status:'confirmed'},
+    {id:Date.now()-2,name:'Laila Hassan',phone:'01234567890',date:'2025-08-01',time:'14:00',location:'Maadi Club, Cairo',children:30,type:'Birthday Party',notes:'Superhero theme',status:'pending'},
+    {id:Date.now()-1,name:'نورا عبدالله',phone:'01009988776',date:'2025-08-10',time:'15:00',location:'مهرجان التسوق، مول مصر',children:200,type:'مهرجان',notes:'',status:'confirmed'}
+  ];
+  bookings = demos;
+  saveBookings();
+}
+
+/* ─── INIT ─── */
+// seedDemoData(); // ← disabled for the official live site. Uncomment only for local testing/demo.
+document.getElementById('cur-year').textContent = new Date().getFullYear();
+applyLang();
+applyFilters();
+</script>
+</body>
+</html>
